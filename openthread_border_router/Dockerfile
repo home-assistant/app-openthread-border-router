@@ -91,8 +91,8 @@ RUN \
 FROM ${BUILD_FROM} AS otbr-stable-builder
 SHELL ["/bin/bash", "-o", "pipefail", "-c"]
 
-# ot-br-posix v2026.10.0
-ARG OTBR_VERSION=cb4bdae242b22287cded07ae3aa10347c2d16d9b
+# ot-br-posix v2026.11.0
+ARG OTBR_VERSION=76fb21d666a41050b43f8eaabc30e71d9d75d9fd
 
 ENV BORDER_ROUTING=1
 ENV BACKBONE_ROUTER=1
