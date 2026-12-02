@@ -54,8 +54,13 @@ if bashio::config.true 'flow_control'; then
     flow_control="&uart-flow-control"
     migrate_flow_control="hardware"
 else
-    flow_control="&uart-init-deassert"
     migrate_flow_control="none"
+    # A network RCP is reached through the socat pty, which has no DTR/RTS
+    # lines: deasserting them fails there with ENOTTY, which otbr-agent treats
+    # as fatal since ot-br-posix v2026.12.0.
+    if ! bashio::config.has_value 'network_device'; then
+        flow_control="&uart-init-deassert"
+    fi
 fi
 
 otbr_log_level_int="$(otbr_log_level_to_int)" \
