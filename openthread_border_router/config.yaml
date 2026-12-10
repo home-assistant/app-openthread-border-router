@@ -49,3 +49,4 @@ schema:
   nat64: bool
   beta: bool?
 startup: services
+supervisor_api_tcp: false
