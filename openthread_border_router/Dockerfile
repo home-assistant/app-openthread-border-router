@@ -18,6 +18,8 @@ ENV DOCKER=1
 
 
 COPY openthread-core-ha-config-posix.h /usr/src/
+# Patches on top of OTBR_BETA_VERSION. Drop a patch once the pinned version includes it.
+COPY patches/beta /usr/src/patches-beta
 
 WORKDIR /usr/src
 RUN \
@@ -50,6 +52,7 @@ RUN \
 WORKDIR /usr/src/ot-br-posix
 RUN \
     set -x \
+    && git apply --verbose /usr/src/patches-beta/*.patch \
     && mv /usr/src/openthread-core-ha-config-posix.h /usr/src/ot-br-posix/third_party/openthread/repo/ \
     && mkdir build \
     && cd build \
