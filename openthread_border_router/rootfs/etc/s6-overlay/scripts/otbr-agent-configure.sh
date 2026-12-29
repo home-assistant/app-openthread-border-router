@@ -33,7 +33,3 @@ mdns_localhostname="$(hostname)-otbr"
 bashio::log.info "Setting OpenThread mDNS local hostname to ${mdns_localhostname}."
 otctl mdns localhostname "${mdns_localhostname}"
 otctl mdns enable
-
-# To avoid asymmetric link quality the TX power from the controller should not
-# exceed that of what other Thread routers devices typically use.
-otctl txpower 6
