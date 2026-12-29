@@ -41,10 +41,12 @@ if [ "$(cat /proc/sys/net/ipv6/conf/all/forwarding)" != "1" ]; then
     bashio::log.warning "IPv6 routing/forwarding is not enabled! Make sure the Home Assistant host has IPv6 forwarding enabled."
 fi
 
-device=$(bashio::config 'device')
-
 if bashio::config.has_value 'network_device'; then
     device="/tmp/ttyOTBR"
+elif bashio::config.has_value 'device'; then
+    device=$(bashio::config 'device')
+else
+    bashio::exit.nok "No radio configured. Select the serial port of your RCP radio as 'device', or set 'network_device' for a network-attached RCP."
 fi
 
 baudrate=$(bashio::config 'baudrate')
