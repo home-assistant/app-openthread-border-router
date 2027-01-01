@@ -5,8 +5,8 @@ ARG BUILD_FROM=ghcr.io/home-assistant/base-debian:trixie-2026.12.0@sha256:f64ce2
 FROM ${BUILD_FROM} AS otbr-beta-builder
 SHELL ["/bin/bash", "-o", "pipefail", "-c"]
 
-# ot-br-posix v2026.12.0
-ARG OTBR_BETA_VERSION=5b0d73192274a325a311e2569c5324d244beabaf
+# ot-br-posix v2027.01.0
+ARG OTBR_BETA_VERSION=eede2a2373b8f9cebc9157edd6a06109acf41578
 
 ENV BORDER_ROUTING=1
 ENV BACKBONE_ROUTER=1
