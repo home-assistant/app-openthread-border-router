@@ -2,43 +2,45 @@
 configuration:
   device:
     name: Uređaj
-    description: Serijski port na koji je povezan OpenThread RCP radio.
+    description: Serijski port na koji je priključen OpenThread RCP radio-modul.
   baudrate:
     name: Brzina prenosa
     description: >-
-      Brzina prenosa serijskog porta koja se koristi za komunikaciju sa Silicon Labs radijom.
+      Brzina prenosa (baudrate) serijskog porta za komunikaciju sa
+      Silicon Labs radio-modulom.
   flow_control:
     name: Hardverska kontrola toka
     description: Omogućava hardversku kontrolu toka za serijski port.
   backbone_interface:
     name: Mrežni interfejs okosnice
     description: >-
-      Mrežni interfejs koji se koristi za mrežu okosnice.
+      Mrežni interfejs koji se koristi za okosnicu mreže (backbone).
       Ako nije naveden, koristi se primarni interfejs.
   network_device:
     name: Mrežni uređaj
     description: >-
-      <host:port> prilikom povezivanja sa uređajem putem soketa (ima prednost
-      nad gornjim podešavanjima). Ne preporučuje se! Pogledajte dokumentaciju za
-      više informacija.
+      <host:port> pri povezivanju sa uređajem preko soketa (ima prednost nad
+      podešavanjima iznad). Ne preporučuje se! Više informacija potražite u
+      dokumentaciji.
   otbr_log_level:
-    name: Nivo evidencije OpenThread Border Router agenta
+    name: Nivo evidencije za OpenThread Border Router agent
     description: >-
-      Podešava nivo beleženja događaja za OpenThread Border Router agenta (otbr-agent).
+      Podešava nivo evidencije za OpenThread Border Router agent (otbr-agent).
   firewall:
     name: OTBR zaštitni zid
     description: >-
-      Koristi OpenThread Border Router zaštitni zid za blokiranje nepotrebnog saobraćaja.
+      Koristi zaštitni zid OpenThread Border Router-a za blokiranje nepotrebnog
+      saobraćaja.
   nat64:
     name: NAT64
     description: >-
-      Omogućava prevođenje mrežnih adresa sa IPv6 na IPv4. Ovo omogućava Thread
-      uređajima da komuniciraju sa uređajima na internetu.
+      Omogućava prevođenje mrežnih adresa iz IPv6 u IPv4. Tako Thread uređaji
+      mogu da komuniciraju sa uređajima na internetu.
   beta:
     name: Beta
     description: >-
-      Omogućava beta režim za pokretanje novije, eksperimentalne verzije OpenThread
-      Border Router-a.
+      Omogućava beta režim za pokretanje novije, eksperimentalne verzije
+      OpenThread Border Router-a.
 network:
-  8080/tcp: OpenThread veb port
-  8081/tcp: OpenThread REST API port
+  8080/tcp: Port za OpenThread veb-interfejs
+  8081/tcp: Port za OpenThread REST API
