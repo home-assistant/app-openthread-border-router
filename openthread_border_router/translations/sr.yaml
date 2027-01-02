@@ -1,0 +1,46 @@
+---
+configuration:
+  device:
+    name: Уређај
+    description: Серијски порт на који је прикључен OpenThread RCP радио-модул.
+  baudrate:
+    name: Брзина преноса
+    description: >-
+      Брзина преноса (baudrate) серијског порта за комуникацију са
+      Silicon Labs радио-модулом.
+  flow_control:
+    name: Хардверска контрола тока
+    description: Омогућава хардверску контролу тока за серијски порт.
+  backbone_interface:
+    name: Мрежни интерфејс окоснице
+    description: >-
+      Мрежни интерфејс који се користи за окосницу мреже (backbone).
+      Ако није наведен, користи се примарни интерфејс.
+  network_device:
+    name: Мрежни уређај
+    description: >-
+      <host:port> при повезивању са уређајем преко сокета (има предност над
+      подешавањима изнад). Не препоручује се! Више информација потражите у
+      документацији.
+  otbr_log_level:
+    name: Ниво евиденције за OpenThread Border Router агент
+    description: >-
+      Подешава ниво евиденције за OpenThread Border Router агент (otbr-agent).
+  firewall:
+    name: OTBR заштитни зид
+    description: >-
+      Користи заштитни зид OpenThread Border Router-а за блокирање непотребног
+      саобраћаја.
+  nat64:
+    name: NAT64
+    description: >-
+      Омогућава превођење мрежних адреса из IPv6 у IPv4. Тако Thread уређаји
+      могу да комуницирају са уређајима на интернету.
+  beta:
+    name: Бета
+    description: >-
+      Омогућава бета режим за покретање новије, експерименталне верзије
+      OpenThread Border Router-а.
+network:
+  8080/tcp: Порт за OpenThread веб-интерфејс
+  8081/tcp: Порт за OpenThread REST API
